@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2027 한 장 운세 달력 · 문솔</title>
+  <meta name="description" content="생년월일만 넣으면 만세력 기준으로 2027년 열두 달 흐름을 한 장 달력으로 보여 드려요. 무료 보너스 웹 달력 · AI 연결 없이 이 기기 안에서만 계산해요.">
+  <meta name="theme-color" content="#2c1424">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <!-- 고운바탕(Gowun Batang) — 로컬 내장 woff2 (외부 요청 없음 · 오프라인 OK) -->
+  <link rel="preload" href="./fonts/GowunBatang-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/GowunBatang-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-screen="input">
+  <div class="app">
+
+    <!-- ───────────── 1. 입력 화면 ───────────── -->
+    <section id="screen-input" class="screen" aria-labelledby="input-title">
+      <header class="hero hero-input">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="brand-row">
+          <div class="brand">
+            <span class="brand-name">문솔</span>
+            <span class="brand-sub">2027 한 장 운세 달력</span>
+          </div>
+          <span class="free-pill">무료 보너스</span>
+        </div>
+        <p class="eyebrow">2027 정미년 · 열두 달 흐름</p>
+        <h1 id="input-title" class="hero-title">2027년,<br><span>내 흐름을 한 장에</span></h1>
+        <p class="hero-lead">생년월일만 넣으면 만세력 기준으로 열두 달 흐름을 바로 보여 드려요.<br class="br-wide"> AI도 서버도 없이 이 기기 안에서만 계산해요.</p>
+      </header>
+
+      <main class="input-main">
+        <form id="birth-form" class="card form-card" novalidate>
+          <div class="field">
+            <label class="label" for="name">이름 또는 닉네임 <span class="opt">(선택)</span></label>
+            <input id="name" name="name" class="text-input" type="text" maxlength="16" autocomplete="nickname" placeholder="예: 쏭이">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <span class="label" id="gender-label">성별</span>
+              <div class="seg" role="group" aria-labelledby="gender-label">
+                <button type="button" class="seg-btn is-active" data-gender="female" aria-pressed="true">여성</button>
+                <button type="button" class="seg-btn" data-gender="male" aria-pressed="false">남성</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label" id="cal-label">달력 기준</span>
+              <div class="seg" role="group" aria-labelledby="cal-label">
+                <button type="button" class="seg-btn is-active" data-cal="solar" aria-pressed="true">양력</button>
+                <button type="button" class="seg-btn" data-cal="lunar" aria-pressed="false">음력</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" id="birth-label">생년월일</span>
+            <div class="date-row" role="group" aria-labelledby="birth-label">
+              <select id="birth-year" class="select" aria-label="태어난 해"></select>
+              <select id="birth-month" class="select" aria-label="태어난 달"></select>
+              <select id="birth-day" class="select" aria-label="태어난 날"></select>
+            </div>
+            <label id="leap-wrap" class="check-inline leap-check" hidden>
+              <input id="birth-leap" type="checkbox">
+              <span>윤달이에요 <em id="leap-hint"></em></span>
+            </label>
+            <p id="date-preview" class="date-preview" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <div class="time-head">
+              <span class="label" id="time-label">태어난 시간</span>
+              <label class="check-inline">
+                <input id="time-unknown" type="checkbox">
+                <span>시간을 몰라요</span>
+              </label>
+            </div>
+            <div class="time-row" role="group" aria-labelledby="time-label">
+              <select id="birth-hour" class="select" aria-label="태어난 시"></select>
+              <select id="birth-minute" class="select" aria-label="태어난 분"></select>
+            </div>
+            <p class="field-hint">시간을 몰라도 연·월·일 세 기둥으로 계산해 드려요.</p>
+          </div>
+
+          <details class="adv">
+            <summary>계산 기준 자세히 보기</summary>
+            <div class="adv-body">
+              <label class="check-inline">
+                <input id="solar-offset" type="checkbox" checked>
+                <span>진태양시 보정 (서울 경도 기준)</span>
+              </label>
+              <p>만세력 ‘천을귀인’ 기준과 같아요. 절기는 입춘·경칩 같은 절기 시각으로 나누고, 서머타임이 있던 해에는 시계를 한 시간 되돌려 계산해요.</p>
+            </div>
+          </details>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn-gold btn-big btn-submit">2027년 달력 보기</button>
+          <p class="privacy">입력한 생년월일은 서버로 보내지 않고 이 기기 브라우저에만 저장돼요.
+            <button type="button" id="btn-clear-saved" class="link-btn">저장된 정보 지우기</button>
+          </p>
+        </form>
+      </main>
+
+      <footer class="foot foot-input">
+        <div class="foot-brand">문솔 <span>· 2027 한 장 운세 달력</span></div>
+        <p class="foot-note">본 달력은 만세력 흐름을 참고용으로 풀어낸 안내이며, 더 깊은 맞춤 풀이는 문솔 상담소에서 받아 보실 수 있어요.</p>
+      </footer>
+    </section>
+
+    <!-- ───────────── 2. 결과 화면 ───────────── -->
+    <section id="screen-result" class="screen" aria-labelledby="res-title" hidden>
+      <header class="hero hero-result">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="brand-row">
+          <div class="brand">
+            <span class="brand-name">문솔</span>
+            <span class="brand-sub">2027 한 장 운세 달력</span>
+          </div>
+          <button type="button" id="btn-edit-top" class="btn-ghost btn-small">다시 입력</button>
+        </div>
+
+        <p class="eyebrow" id="res-eyebrow">2027 정미년 · 열두 달 흐름</p>
+        <h1 id="res-title" class="hero-title hero-title-result">
+          <span id="res-name">나</span>의<br><span>2027년 한 장 달력</span>
+        </h1>
+        <p class="hero-meta" id="res-birthline"></p>
+
+        <div class="hero-picks">
+          <div class="pick pick-good">
+            <span class="pick-label"><i class="dot"></i>가장 좋은 달</span>
+            <strong id="res-best">—</strong>
+          </div>
+          <div class="pick pick-care">
+            <span class="pick-label"><i class="dot"></i>조심할 달</span>
+            <strong id="res-care">—</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="result-main">
+        <section class="card saju-card" aria-labelledby="saju-h">
+          <div class="card-head">
+            <h2 id="saju-h">내 사주</h2>
+            <span class="card-hint" id="res-engine-note"></span>
+          </div>
+          <div class="pillars" id="res-pillars"></div>
+          <p class="saju-line" id="res-dayline"></p>
+
+          <div class="trait-block">
+            <h3>타고난 기질</h3>
+            <ul id="res-traits" class="trait-list"></ul>
+          </div>
+        </section>
+
+        <section class="calendar-block" aria-labelledby="cal-h">
+          <div class="cal-head">
+            <h2 id="cal-h">2027년 열두 달</h2>
+            <p class="cal-sub">달의 시작은 1일이 아니라 절기예요. 절기 경계와 그 달의 기운을 함께 적었어요.</p>
+          </div>
+          <div class="month-grid" id="res-grid"></div>
+          <p class="cal-note" id="res-calnote"></p>
+          <div class="legend" aria-label="달력 범례">
+            <span><i class="dot good"></i>좋은 달</span>
+            <span><i class="dot normal"></i>무난한 달</span>
+            <span><i class="dot caution"></i>조심할 달</span>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button type="button" id="btn-save" class="btn-gold btn-big">한 장 이미지로 저장</button>
+          <button type="button" id="btn-edit" class="btn-line btn-big">다시 입력하기</button>
+        </div>
+
+        <footer class="foot">
+          <div class="foot-brand">문솔 <span>· 2027 한 장 운세 달력</span></div>
+          <p class="foot-note">본 달력은 만세력 흐름을 참고용으로 풀어낸 안내이며, 더 깊은 맞춤 풀이는 문솔 상담소에서 받아 보실 수 있어요.</p>
+          <p class="foot-mini">AI 연결 없이 이 기기 안에서만 계산했어요. 입력 정보는 서버로 보내지 않아요.</p>
+        </footer>
+      </main>
+    </section>
+  </div>
+
+  <!-- ───────────── 이미지 저장 미리보기 ───────────── -->
+  <div id="poster-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="poster-title" hidden>
+    <div class="modal-card">
+      <h2 id="poster-title">한 장 이미지를 만들었어요</h2>
+      <p class="modal-sub">저장이 안 됐다면 아래 그림을 길게 눌러 ‘이미지 저장’을 눌러 주세요.</p>
+      <div class="poster-frame">
+        <img id="poster-preview" alt="2027년 한 장 운세 달력 이미지">
+      </div>
+      <div class="modal-actions">
+        <a id="poster-download" class="btn-gold" download>이미지 다시 저장</a>
+        <button type="button" id="poster-close" class="btn-line">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./manseryeok.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
