@@ -1,0 +1,42 @@
+{
+  "name": "2027 한 장 운세 달력 · 문솔",
+  "short_name": "2027 운세달력",
+  "description": "생년월일만 넣으면 만세력 기준으로 2027년 열두 달 흐름을 한 장 달력으로 보여 드려요. AI 연결 없이 이 기기 안에서만 계산해요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#faf5ea",
+  "theme_color": "#2c1424",
+  "categories": ["lifestyle", "entertainment"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
